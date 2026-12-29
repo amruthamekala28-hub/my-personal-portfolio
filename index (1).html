@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>M. Amrutha | Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a B.Tech CSE-AI student, with about, education, skills, projects and languages sections. It has light and dark mode and a mobile menu.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fc;--card:#fff;--ink:#141b3c;--mute:#525b7e;--line:#dce1f0;--a:#4a3fd1;--b:#0b7a6e;--on:#fff}
+:root[data-theme="dark"]{--bg:#0e1330;--card:#171e42;--ink:#eef0ff;--mute:#aab2d8;--line:#2b346a;--a:#a49cff;--b:#4fd6c2;--on:#0e1330}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 Figtree,system-ui,sans-serif;transition:background .3s,color .3s}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',Figtree,sans-serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1000px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:12px}
+.logo{font-size:1.35rem;margin-right:auto}
+.links{display:flex;gap:18px;list-style:none;font-weight:600;font-size:.95rem}
+.links a:hover{color:var(--a)}
+.icon{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:6px 11px;cursor:pointer;font:inherit}
+.burger{display:none}
+.hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:22px;animation:up .8s ease both}
+.welcome{font-size:1.25rem;color:var(--b);font-weight:600}
+.who{display:flex;align-items:center;gap:22px}
+.avatar{width:clamp(70px,16vw,130px);aspect-ratio:1;flex:none;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center}
+.avatar svg{width:58%;fill:var(--on)}
+h1{font-size:clamp(2.3rem,8vw,5rem);font-weight:800}
+.intro{max-width:56ch;color:var(--mute)}
+.btn{display:inline-block;background:var(--a);color:var(--on);border:0;border-radius:12px;padding:13px 24px;font:600 1rem Figtree,sans-serif;cursor:pointer;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.12)}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:26px}
+.reveal{opacity:0;transform:translateY(20px);transition:.7s}
+.reveal.show{opacity:1;transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);border-color:var(--a)}
+.card p{color:var(--mute);margin:8px 0 14px}
+.time{border-left:3px solid var(--a);padding-left:26px;position:relative}
+.time::before{content:"";position:absolute;left:-10px;top:30px;width:17px;height:17px;border-radius:50%;background:var(--b)}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{border:2px solid var(--b);border-radius:40px;padding:8px 22px;font-weight:600}
+form{display:grid;gap:14px;max-width:560px}
+label{display:grid;gap:5px;font-weight:600}
+input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.social{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+footer{border-top:1px solid var(--line);text-align:center;padding:32px 20px calc(32px + env(safe-area-inset-bottom,0px));color:var(--mute)}
+.toast{position:fixed;left:20px;right:20px;bottom:0;margin:0 auto calc(20px + env(safe-area-inset-bottom,0px));max-width:440px;background:var(--ink);color:var(--bg);padding:13px 18px;border-radius:12px;text-align:center}
+.overlay{position:fixed;inset:0;z-index:20;background:rgba(5,8,25,.6);display:grid;place-items:center;padding:20px}
+.overlay .card{max-width:440px;width:100%;overflow-wrap:anywhere;max-height:calc(100vh - 80px);overflow-y:auto;transform:none}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@media(max-width:760px){
+ .burger{display:block}
+ .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--card);padding:18px 20px;border-bottom:1px solid var(--line)}
+ .links.open{display:flex}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.4/babel.min.js"></script>
+<script type="text/babel" data-presets="react">
+const { useState, useEffect } = React;
+
+/* ===== EDIT YOUR DETAILS HERE ===== */
+const EMAIL = "amruthamekala28@gmail.com";
+const GITHUB = ""; // paste your full GitHub profile link
+const PROJECTS = [ // copy one line to add a new project
+  { title: "Deskmate – An AI Study Assistant",
+    type: "Group Mini Project",
+    text: "An AI-powered study assistant that provides study assistance and quiz generation through AI/API integration.",
+    platform: "Replit",
+    tech: ["React.js (Frontend)", "Python FastAPI (Backend APIs)", "MongoDB (Planned database)", "JWT (Planned authentication)"],
+    role: "Login & Authentication Module",
+    contribution: "I was responsible for the Login and Authentication module in our group project. My work was related to developing the login and registration functionality. I worked with React.js for the frontend and Python FastAPI for backend APIs. JWT authentication and MongoDB storage were planned for secure user login and user details." },
+  { title: "Personal project (title)", text: "Add a short description of your project.", link: "" },
+];
+const SKILLS = [
+  ["C Programming", "Programming language I am learning and practising."],
+  ["Python", "Language for programming and a base for AI learning."],
+  ["HTML", "Markup language for building web pages."],
+];
+const NAV = ["Home","About","Education","Skills","Projects","Languages","Contact"];
+/* ================================== */
+
+function Section({ id, title, children }) {
+  return (
+    <section id={id}><div className="wrap reveal"><h2>{title}</h2>{children}</div></section>
+  );
+}
+
+function App() {
+  const [theme, setTheme] = useState(() => {
+    try { const t = localStorage.getItem("theme"); if (t) return t; } catch (e) {}
+    return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  });
+  const [menu, setMenu] = useState(false);
+  const [note, setNote] = useState("");
+  const [detail, setDetail] = useState(null);
+  const [showMail, setShowMail] = useState(false);
+
+  // Smooth scroll for every link that starts with #
+  useEffect(() => {
+    const go = e => {
+      const a = e.target.closest('a[href^="#"]');
+      const target = a && document.getElementById(a.getAttribute("href").slice(1));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth" });
+    };
+    const esc = e => e.key === "Escape" && setDetail(null);
+    document.addEventListener("click", go);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("click", go); document.removeEventListener("keydown", esc); };
+  }, []);
+
+  // Copy the email too, in case no email app opens
+  const copyEmail = () => {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(EMAIL).then(() => setNote("Email address copied."), () => {});
+  };
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem("theme", theme); } catch (e) {}
+  }, [theme]);
+
+  useEffect(() => {
+    const seen = new IntersectionObserver(list =>
+      list.forEach(x => x.isIntersecting && x.target.classList.add("show")));
+    document.querySelectorAll(".reveal").forEach(el => seen.observe(el));
+    return () => seen.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!note) return;
+    const timer = setTimeout(() => setNote(""), 4000);
+    return () => clearTimeout(timer);
+  }, [note]);
+
+  // Opens the link if there is one, otherwise shows a details box
+  const linkButton = (label, url, info) => url
+    ? <a className="btn" href={url} target="_blank" rel="noopener">{label}</a>
+    : <button className="btn" onClick={() => setDetail(info)}>{label}</button>;
+
+  return (
+    <React.Fragment>
+      <header>
+        <nav className="wrap">
+          <a className="logo" href="#home">M. Amrutha</a>
+          <ul className={menu ? "links open" : "links"}>
+            {NAV.map(n => <li key={n}><a href={"#" + n.toLowerCase()} onClick={() => setMenu(false)}>{n}</a></li>)}
+          </ul>
+          <button className="icon" aria-label="Toggle light or dark mode" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>{theme === "dark" ? "☀️" : "🌙"}</button>
+          <button className="icon burger" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? "✕" : "☰"}</button>
+        </nav>
+      </header>
+
+      <main>
+        <div id="home" className="wrap hero">
+          <p className="welcome">Welcome to My Portfolio</p>
+          <div className="who">
+            <div className="avatar"><svg viewBox="0 0 24 24" aria-label="Profile icon"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg></div>
+            <h1>M. Amrutha</h1>
+          </div>
+          <p className="intro">I am a B.Tech 2nd-year student of Computer Science and Artificial Intelligence, building my programming skills one step at a time.</p>
+          <a className="btn" href="#about">Explore My Profile</a>
+        </div>
+
+        <Section id="about" title="About me">
+          <p className="intro">I am studying B.Tech in CSE-AI. I am interested in technology and in how programming can solve everyday problems. I enjoy learning new skills, practising code, and exploring the field of artificial intelligence.</p>
+        </Section>
+
+        <Section id="education" title="Education">
+          <div className="time"><div className="card">
+            <h3>Narayana Engineering College, Nellore</h3>
+            <p>B.Tech, Computer Science and Artificial Intelligence (CSE-AI)</p>
+            <strong>Currently in 2nd year</strong>
+          </div></div>
+        </Section>
+
+        <Section id="skills" title="Skills">
+          <div className="grid">{SKILLS.map(([s, t]) => <div className="card" key={s}><h3>{s}</h3><p>{t}</p></div>)}</div>
+        </Section>
+
+        <Section id="projects" title="Projects">
+          <div className="grid">{PROJECTS.map((p, i) =>
+            <article className="card" key={i}><h3>{p.title}</h3>{p.type && <strong>{p.type}</strong>}<p>{p.text}</p><button className="btn" onClick={() => setDetail(p)}>View project</button></article>)}
+          </div>
+        </Section>
+
+        <Section id="languages" title="Languages">
+          <div className="chips"><span className="chip">Telugu</span><span className="chip">English</span></div>
+        </Section>
+      </main>
+
+      <footer id="contact">
+        <h2 style={{color: "var(--ink)", marginBottom: "14px"}}>Contact Me</h2>
+        <p>Email: {showMail
+          ? <a href={"mailto:" + EMAIL} onClick={copyEmail} style={{textDecoration: "underline", overflowWrap: "anywhere"}}>{EMAIL}</a>
+          : <button className="btn" onClick={() => setShowMail(true)}>Show mail</button>}</p>
+        <p style={{margin: "14px 0"}}>{linkButton("GitHub", GITHUB, { title: "GitHub", text: "My GitHub profile will be shared here soon.", extra: "Meanwhile, use the Show mail button to contact me." })}</p>
+        <p>© {new Date().getFullYear()} M. Amrutha, CSE-AI</p>
+        <a href="#home">Back to top</a>
+      </footer>
+      {note && <div className="toast" role="status">{note}</div>}
+      {detail && (
+        <div className="overlay" onClick={() => setDetail(null)}>
+          <div className="card" role="dialog" aria-modal="true" aria-label={detail.title} onClick={e => e.stopPropagation()}>
+            <h3>{detail.title}</h3>
+            <p>{detail.text}</p>
+            {detail.type && <React.Fragment>
+              <p><strong>Project type:</strong> {detail.type}. This was developed as a group mini project.</p>
+              <p><strong>Development platform:</strong> {detail.platform}</p>
+              <p><strong>Technologies:</strong></p>
+              <ul style={{paddingLeft: "22px", marginBottom: "14px"}}>{detail.tech.map(t => <li key={t}>{t}</li>)}</ul>
+              <p><strong>My role:</strong> {detail.role}</p>
+              <p><strong>My contribution:</strong> {detail.contribution}</p>
+            </React.Fragment>}
+            {detail.extra && <p>{detail.extra}</p>}
+            {detail.link && <p><a href={detail.link} target="_blank" rel="noopener">Open project link</a></p>}
+            <button className="btn" autoFocus onClick={() => setDetail(null)}>Close</button>
+          </div>
+        </div>
+      )}
+    </React.Fragment>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
